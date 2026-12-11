@@ -230,7 +230,10 @@ async function muatBank(){
   const el=$('sumber'); let awal='Bank soal bawaan: ';
   if(C.SHEET_ID){
     try{
-      const url=`https://docs.google.com/spreadsheets/d/${C.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(C.SHEET_TAB||'Soal')}&t=${Date.now()}`;
+      // Ekspor CSV mengirim isi sel apa adanya; gviz menebak header & tipe kolom sehingga data bisa rusak.
+      const url=C.SHEET_GID
+        ? `https://docs.google.com/spreadsheets/d/${C.SHEET_ID}/export?format=csv&gid=${C.SHEET_GID}&t=${Date.now()}`
+        : `https://docs.google.com/spreadsheets/d/${C.SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(C.SHEET_TAB||'Soal')}&t=${Date.now()}`;
       const res=await fetch(url);
       if(!res.ok) throw new Error('HTTP '+res.status);
       const txt=await res.text();

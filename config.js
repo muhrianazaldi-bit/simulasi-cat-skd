@@ -5,6 +5,8 @@ window.CAT_CONFIG = {
   // Kosongkan ('') untuk memakai bank soal bawaan (soal-bawaan.js).
   SHEET_ID: '1RzO2S_5eLLulT7TqrVV_oWCEFIJvkWaWS9aoaTFpZ-Y',
   SHEET_TAB: 'Soal',
+  // gid tab "Soal" (angka setelah #gid= di link Sheet saat tab Soal dibuka).
+  SHEET_GID: '1919067366',
 
   // Opsional: URL Web App Google Apps Script (lihat apps-script.gs) untuk
   // menyimpan nilai peserta ke tab "Hasil". Kosongkan jika tidak dipakai.
