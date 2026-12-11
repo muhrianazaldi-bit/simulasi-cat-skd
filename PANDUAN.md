@@ -28,5 +28,8 @@ Tanpa itu web otomatis memakai bank soal bawaan.
 ## Menambah soal dengan Claude
 Minta Claude: "Buatkan 20 soal TIU deret angka sesuai format kolom Sheet bank soal CAT", lalu tempel hasilnya ke Sheet (atau minta Claude langsung menulis ke Sheet lewat konektor Google Sheets).
 
-## Online-kan
-Folder ini statis: bisa diunggah ke Netlify, GitHub Pages, atau hosting apa pun.
+## Online
+- Web: https://muhrianazaldi-bit.github.io/simulasi-cat-skd/
+- Repo: https://github.com/muhrianazaldi-bit/simulasi-cat-skd (GitHub Pages dari branch `main`)
+- Mengubah soal di Google Sheet tidak perlu unggah ulang (setelah Sheet dibagikan publik).
+- Mengubah kode: commit lalu `git push`; GitHub Pages memperbarui web dalam ±1 menit.
