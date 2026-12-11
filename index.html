@@ -240,7 +240,6 @@ footer .merek-kecil img{width:20px;height:20px;border-radius:6px}
   </nav>
   <div class="spacer"></div>
   <button type="button" id="btnUnduh" class="btn unduh hidden" title="Pasang web ini sebagai aplikasi di perangkat Anda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Unduh<span class="lbl"> Aplikasi</span></button>
-  <a id="donasiAtas" class="btn donasi hidden" target="_blank" rel="noopener">☕ <span class="teksDonasi"></span></a>
   <div id="infoPeserta" class="hidden"></div>
   <div id="timer" class="timer hidden">00:00:00</div>
 </div></header>
@@ -271,10 +270,6 @@ footer .merek-kecil img{width:20px;height:20px;border-radius:6px}
         <label class="cek"><input type="checkbox" id="ikutPeringkat" checked> Tampilkan nama dan nilai saya di Papan Peringkat (khusus Simulasi Lengkap SKD)</label>
         <div id="sumber" class="sumber">Memuat bank soal…</div>
         <button class="btn" id="btnMulai" style="width:100%;margin-top:16px;padding:14px" disabled>Mulai Ujian</button>
-        <div id="donasiDepan" class="kartu-donasi hidden">
-          <div><b>Dukung web gratis ini</b><br><small>Semua soal dan pembahasan bisa dipakai tanpa biaya. Kalau web ini bermanfaat, traktir kopi pembuatnya lewat Saweria.</small></div>
-          <a class="btn donasi" target="_blank" rel="noopener">☕ <span class="teksDonasi"></span></a>
-        </div>
       </form>
       <div id="lanjutan" class="hidden" style="margin-top:12px">
         <button class="btn sek" id="btnLanjut" style="width:100%">Lanjutkan ujian yang belum selesai</button>
@@ -419,7 +414,7 @@ footer .merek-kecil img{width:20px;height:20px;border-radius:6px}
 
 <div id="modal" class="modal hidden"><div class="card"><h3 id="mJudul"></h3><div id="mIsi"></div><div class="aksi" id="mAksi"></div></div></div>
 
-<footer><div class="merek-kecil"><img src="logo.svg" alt="">SIMULASI CAT SKD CPNS</div><br>Simulasi latihan mandiri. Bukan aplikasi resmi BKN. Soal disusun sebagai bahan latihan.<span id="donasiBawah" class="hidden"> · <a target="_blank" rel="noopener">☕ <span class="teksDonasi"></span></a></span></footer>
+<footer><div class="merek-kecil"><img src="logo.svg" alt="">SIMULASI CAT SKD CPNS</div><br>Simulasi latihan mandiri. Bukan aplikasi resmi BKN. Soal disusun sebagai bahan latihan.</footer>
 
 <script src="config.js"></script>
 <script src="soal-bawaan.js"></script>
@@ -537,7 +532,7 @@ function siapkanLogin(){
 function mulaiUjian(){
   semuaHalaman().forEach(e=>e.classList.add('hidden')); $('hlmUjian').classList.remove('hidden'); $('menu').classList.add('hidden'); perbaruiUnduh();
   $('timer').classList.remove('hidden');
-  $('infoPeserta').classList.remove('hidden'); tampilDonasiAtas(false);
+  $('infoPeserta').classList.remove('hidden');
   $('infoPeserta').innerHTML=`<b>${esc(S.nama)}</b><br>${esc(S.nopes||MODE[S.mode].label)}`;
   buatGrid(); tampil();
   clearInterval(tik); tik=setInterval(detak,1000); detak();
@@ -611,7 +606,7 @@ function selesai(habis){
   window.onbeforeunload=null;
   const n=nilai(), kats=Object.keys(n), total=kats.reduce((a,k)=>a+n[k],0);
   const lolos=kats.every(k=>n[k]>=C.PASSING_GRADE[k]);
-  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('menu').classList.remove('hidden'); tandaiMenu(null); perbaruiUnduh(); $('timer').classList.add('hidden'); tampilDonasiAtas(true);
+  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('menu').classList.remove('hidden'); tandaiMenu(null); perbaruiUnduh(); $('timer').classList.add('hidden');
   const durasi=Math.round((S.selesaiPada-S.mulai)/60000);
   $('identitas').textContent=`${S.nama}${S.nopes?' · '+S.nopes:''} · ${MODE[S.mode].label} · durasi ${durasi} menit${habis?' (waktu habis)':''}`;
   $('skor').innerHTML=kats.map(k=>`<div class="kotak ${n[k]>=C.PASSING_GRADE[k]?'lolos':'gagal'}"><div class="k">${k}</div><div class="n">${n[k]}</div><div class="k">ambang batas ${C.PASSING_GRADE[k]} · maks ${MODE[S.mode].jumlah[k]*5}</div></div>`).join('')
@@ -651,11 +646,9 @@ const ADA_DONASI = /^https:\/\/\S+$/.test(C.DONASI_URL||'');
 function siapkanDonasi(){
   if(!ADA_DONASI) return;
   document.querySelectorAll('.teksDonasi').forEach(e=>e.textContent=C.DONASI_TEKS||'Dukung web ini');
-  document.querySelectorAll('#donasiAtas, #donasiHasil a, #donasiDepan a, #donasiBawah a').forEach(a=>a.href=C.DONASI_URL);
-  $('donasiHasil').classList.remove('hidden'); $('donasiDepan').classList.remove('hidden'); $('donasiBawah').classList.remove('hidden');
-  tampilDonasiAtas(true);
+  document.querySelectorAll('#donasiHasil a').forEach(a=>a.href=C.DONASI_URL);
+  $('donasiHasil').classList.remove('hidden'); // hanya di halaman hasil, setelah ujian selesai
 }
-function tampilDonasiAtas(v){ if(ADA_DONASI) $('donasiAtas').classList.toggle('hidden',!v); }
 
 // ---------- Halaman & menu ----------
 const HAL={home:'hlmLogin',peringkat:'hlmPeringkat',aturan:'hlmAturan',komentar:'hlmKomentar'};
