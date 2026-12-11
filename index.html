@@ -7,6 +7,11 @@
 <meta name="description" content="Latihan SKD CPNS gratis dengan sistem CAT: TWK, TIU, TKP, timer 100 menit, nilai ambang batas, dan pembahasan.">
 <meta name="theme-color" content="#047857">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CAT SKD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -198,6 +203,13 @@ table.rank tr.top:first-child td.no::after{content:" 🏆"}
 .kom .balas{margin:10px 0 0 45px;background:#f4f7f6;border-left:3px solid var(--hijau);padding:9px 13px;border-radius:0 12px 12px 0;font-size:14px;white-space:pre-wrap}
 .tag.saran{background:var(--kuning-muda);color:#8a5300}
 
+.btn.unduh{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta);padding:8px 14px;font-size:13.5px;border-radius:12px}
+.btn.unduh:hover{background:var(--tinta);color:#fff;filter:none}
+.btn.unduh svg{width:17px;height:17px}
+.langkah{margin:0;padding-left:20px;line-height:1.7}
+.langkah li{margin:6px 0}
+.ikon-inline{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#eef3f0;vertical-align:-6px}
+.ikon-inline svg{width:15px;height:15px}
 footer{text-align:center;font-size:12.5px;color:var(--redup);padding:26px 18px 34px}
 footer .merek-kecil{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--tinta);letter-spacing:.04em;margin-bottom:6px}
 footer .merek-kecil img{width:20px;height:20px;border-radius:6px}
@@ -213,7 +225,7 @@ footer .merek-kecil img{width:20px;height:20px;border-radius:6px}
   .card{padding:20px}
   .hero{padding:22px 4px}
 }
-@media (max-width:480px){.mode{grid-template-columns:1fr}.merek small{display:none}.grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:480px){.btn.unduh .lbl{display:none}.mode{grid-template-columns:1fr}.merek small{display:none}.grid{grid-template-columns:repeat(8,1fr)}}
 @media print{header.top,footer,.filter,#btnUlang,#btnCetak,.kartu-donasi{display:none!important}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
@@ -227,6 +239,7 @@ footer .merek-kecil img{width:20px;height:20px;border-radius:6px}
     <a href="#komentar" data-hal="komentar">Komentar &amp; Saran</a>
   </nav>
   <div class="spacer"></div>
+  <button type="button" id="btnUnduh" class="btn unduh hidden" title="Pasang web ini sebagai aplikasi di perangkat Anda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Unduh<span class="lbl"> Aplikasi</span></button>
   <a id="donasiAtas" class="btn donasi hidden" target="_blank" rel="noopener">☕ <span class="teksDonasi"></span></a>
   <div id="infoPeserta" class="hidden"></div>
   <div id="timer" class="timer hidden">00:00:00</div>
@@ -518,7 +531,7 @@ function siapkanLogin(){
 
 // ---------- Ujian ----------
 function mulaiUjian(){
-  semuaHalaman().forEach(e=>e.classList.add('hidden')); $('hlmUjian').classList.remove('hidden'); $('menu').classList.add('hidden');
+  semuaHalaman().forEach(e=>e.classList.add('hidden')); $('hlmUjian').classList.remove('hidden'); $('menu').classList.add('hidden'); perbaruiUnduh();
   $('timer').classList.remove('hidden');
   $('infoPeserta').classList.remove('hidden'); tampilDonasiAtas(false);
   $('infoPeserta').innerHTML=`<b>${esc(S.nama)}</b><br>${esc(S.nopes||MODE[S.mode].label)}`;
@@ -594,7 +607,7 @@ function selesai(habis){
   window.onbeforeunload=null;
   const n=nilai(), kats=Object.keys(n), total=kats.reduce((a,k)=>a+n[k],0);
   const lolos=kats.every(k=>n[k]>=C.PASSING_GRADE[k]);
-  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('menu').classList.remove('hidden'); tandaiMenu(null); $('timer').classList.add('hidden'); tampilDonasiAtas(true);
+  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('menu').classList.remove('hidden'); tandaiMenu(null); perbaruiUnduh(); $('timer').classList.add('hidden'); tampilDonasiAtas(true);
   const durasi=Math.round((S.selesaiPada-S.mulai)/60000);
   $('identitas').textContent=`${S.nama}${S.nopes?' · '+S.nopes:''} · ${MODE[S.mode].label} · durasi ${durasi} menit${habis?' (waktu habis)':''}`;
   $('skor').innerHTML=kats.map(k=>`<div class="kotak ${n[k]>=C.PASSING_GRADE[k]?'lolos':'gagal'}"><div class="k">${k}</div><div class="n">${n[k]}</div><div class="k">ambang batas ${C.PASSING_GRADE[k]} · maks ${MODE[S.mode].jumlah[k]*5}</div></div>`).join('')
@@ -753,10 +766,37 @@ $('formKom').onsubmit=e=>{
   tampilKomentar();
 };
 
+// ---------- Unduh aplikasi (PWA) ----------
+let promptInstal=null;
+const UA=navigator.userAgent;
+const DI_IOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const DI_ANDROID=/android/i.test(UA);
+const DI_APLIKASI_LAIN=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|; wv\)|GSA\//i.test(UA);
+function sudahTerpasang(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+function perbaruiUnduh(){
+  const ujian=!$('hlmUjian').classList.contains('hidden');
+  const bisa=promptInstal||DI_IOS||DI_ANDROID;
+  $('btnUnduh').classList.toggle('hidden',ujian||sudahTerpasang()||!bisa);
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault(); promptInstal=e; perbaruiUnduh();});
+addEventListener('appinstalled',()=>{promptInstal=null; perbaruiUnduh();
+  modal('Aplikasi terpasang','<p>SIMULASI CAT SKD CPNS sudah ada di perangkat Anda. Buka lewat ikon hijau di layar utama atau menu aplikasi.</p>',[['Oke','utama']]);});
+const IKON_BAGI='<span class="ikon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>';
+$('btnUnduh').onclick=async()=>{
+  if(promptInstal){ promptInstal.prompt(); try{await promptInstal.userChoice;}catch(e){} promptInstal=null; perbaruiUnduh(); return; }
+  if(DI_IOS){
+    modal('Pasang di iPhone / iPad',`<ol class="langkah">${DI_APLIKASI_LAIN?'<li>Buka halaman ini di <b>Safari</b> terlebih dahulu.</li>':''}<li>Ketuk tombol <b>Bagikan</b> ${IKON_BAGI} di bawah layar Safari.</li><li>Gulir lalu pilih <b>Tambah ke Layar Utama</b>.</li><li>Ketuk <b>Tambah</b>. Ikon hijau CAT SKD muncul di layar utama.</li></ol>`,[['Mengerti','utama']]);
+    return;
+  }
+  modal('Pasang di HP Android',`<ol class="langkah">${DI_APLIKASI_LAIN?'<li>Halaman ini sedang dibuka di dalam aplikasi lain. Ketuk menu <b>⋮</b> lalu <b>Buka di Chrome</b>.</li>':''}<li>Di Chrome, ketuk menu <b>⋮</b> di pojok kanan atas.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Ketuk <b>Instal</b>. Ikon hijau CAT SKD muncul di layar utama.</li></ol>`,[['Mengerti','utama']]);
+};
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
 // ---------- Mulai ----------
 siapkanDonasi();
 siapkanLogin();
 bukaHalaman();
+perbaruiUnduh();
 muatBank().then(()=>{ $('btnMulai').disabled=!BANK.length; });
 </script>
 </body>
