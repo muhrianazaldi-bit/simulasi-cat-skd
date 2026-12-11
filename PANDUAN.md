@@ -1,0 +1,32 @@
+# Simulasi CAT SKD CPNS (web + Google Sheet)
+
+## Isi folder
+- `index.html` – aplikasi web CAT (buka langsung di browser).
+- `config.js` – pengaturan: ID Google Sheet, jumlah soal, waktu, passing grade.
+- `soal-bawaan.js` + `soal-tambahan-twk.js` / `-tiu.js` / `-tkp.js` – 300 soal cadangan (TWK 80, TIU 100, TKP 120), dipakai bila Sheet tidak terbaca. Soal tambahan disusun mengikuti kisi-kisi SKD KepmenPANRB dan pola materi 2023–2025 (bukan soal asli BKN, yang bersifat rahasia).
+- `bank-soal.csv` – salinan 300 soal untuk di-impor ke Google Sheet lain.
+- Belum ada soal TIU figural (gambar); semua soal masih berbentuk teks.
+- `apps-script.gs` – opsional, untuk mencatat nilai peserta ke tab **Hasil**.
+
+## Format Google Sheet (tab "Soal")
+| kolom | isi |
+|---|---|
+| kategori | TWK / TIU / TKP |
+| subtes | misalnya Pancasila, Deret, Pelayanan Publik |
+| pertanyaan | teks soal |
+| opsi_a … opsi_e | lima pilihan jawaban |
+| kunci | huruf jawaban benar (khusus TWK & TIU) |
+| skor_a … skor_e | skor 1–5 tiap pilihan (khusus TKP) |
+| pembahasan | penjelasan (boleh kosong) |
+
+Tambah soal cukup dengan menambah baris. Bila bank lebih besar dari jumlah soal ujian, soal diambil acak tiap sesi. Urutan pilihan juga diacak.
+
+## Agar web membaca Sheet
+Bagikan Sheet: **Bagikan > Akses umum > Siapa saja yang memiliki link > Pelihat**.
+Tanpa itu web otomatis memakai bank soal bawaan.
+
+## Menambah soal dengan Claude
+Minta Claude: "Buatkan 20 soal TIU deret angka sesuai format kolom Sheet bank soal CAT", lalu tempel hasilnya ke Sheet (atau minta Claude langsung menulis ke Sheet lewat konektor Google Sheets).
+
+## Online-kan
+Folder ini statis: bisa diunggah ke Netlify, GitHub Pages, atau hosting apa pun.

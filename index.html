@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi CAT SKD CPNS</title>
+<style>
+:root{--navy:#12355b;--navy2:#0b2440;--teal:#0f8b8d;--hijau:#1e9e5a;--kuning:#f2b705;--merah:#d64545;--abu:#eef2f6;--garis:#d5dde6;--teks:#1d2833}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--abu);color:var(--teks);font-size:16px}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+header.top{background:var(--navy);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.top .logo{width:38px;height:38px;border-radius:8px;background:var(--teal);display:grid;place-items:center;font-weight:800}
+header.top h1{font-size:18px;margin:0;line-height:1.2}
+header.top small{opacity:.75;font-size:12px}
+.spacer{flex:1}
+.wrap{max-width:1180px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:22px}
+.btn{border:0;border-radius:8px;padding:11px 18px;font-weight:600;background:var(--navy);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn.sek{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.kuning{background:var(--kuning);color:#3b2d00}
+.btn.merah{background:var(--merah)}
+.btn.hijau{background:var(--hijau)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* Login */
+.login{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.login label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+.login input{width:100%;padding:11px 12px;border:1.5px solid var(--garis);border-radius:8px;font:inherit}
+.mode{display:grid;gap:8px;margin-top:6px}
+.mode label{margin:0;display:flex;gap:10px;align-items:center;border:1.5px solid var(--garis);border-radius:8px;padding:10px 12px;font-weight:500;cursor:pointer}
+.mode label:has(input:checked){border-color:var(--teal);background:#e8f6f6}
+.mode input{width:auto}
+.mode span b{display:block}.mode span small{color:#5b6b7a}
+.aturan li{margin:6px 0;line-height:1.45}
+.sumber{font-size:13px;padding:8px 12px;border-radius:8px;background:#f4f7fa;margin-top:14px}
+.sumber.ok{background:#e6f5ec;color:#145c36}.sumber.warn{background:#fff6dc;color:#6b4e00}
+table.pg{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+table.pg td,table.pg th{border:1px solid var(--garis);padding:7px 9px;text-align:left}
+table.pg th{background:#f4f7fa}
+/* Ujian */
+.ujian{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}
+.timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:800;background:var(--navy2);padding:6px 14px;border-radius:8px;letter-spacing:1px}
+.timer.kritis{background:var(--merah);animation:kedip 1s infinite}
+@keyframes kedip{50%{opacity:.6}}
+.soalhead{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--garis);padding-bottom:12px;margin-bottom:16px}
+.nomor{background:var(--navy);color:#fff;border-radius:8px;padding:6px 12px;font-weight:700}
+.tag{font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;background:#e4ecf5;color:var(--navy)}
+.tanya{font-size:17px;line-height:1.6;white-space:pre-wrap;margin-bottom:18px}
+.opsi{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--garis);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;line-height:1.5;background:#fff;width:100%;text-align:left;color:inherit}
+.opsi:hover{border-color:#9db3c9}
+.opsi .huruf{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #9db3c9;display:grid;place-items:center;font-weight:700}
+.opsi.pilih{border-color:var(--teal);background:#e8f6f6}
+.opsi.pilih .huruf{background:var(--teal);border-color:var(--teal);color:#fff}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.panel h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.grid button{border:1.5px solid var(--garis);background:#fff;border-radius:6px;padding:6px 0;font-size:13px;font-weight:600;color:var(--teks)}
+.grid button.jawab{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.grid button.ragu{background:var(--kuning);border-color:var(--kuning);color:#3b2d00}
+.grid button.aktif{outline:3px solid var(--navy);outline-offset:1px}
+.sekat{grid-column:1/-1;font-size:12px;font-weight:700;color:#5b6b7a;margin-top:6px}
+.legenda{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:12px 0}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--garis)}
+.progres{font-size:13px;color:#5b6b7a;margin-bottom:10px}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(10,25,45,.55);display:grid;place-items:center;padding:20px;z-index:10}
+.modal .card{max-width:440px;width:100%}
+.modal h3{margin-top:0}
+.modal .aksi{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+/* Hasil */
+.skor{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kotak{border:1.5px solid var(--garis);border-radius:10px;padding:14px;text-align:center}
+.kotak .n{font-size:32px;font-weight:800}
+.kotak .k{font-size:13px;color:#5b6b7a}
+.kotak.lolos{border-color:var(--hijau);background:#effaf3}.kotak.gagal{border-color:var(--merah);background:#fdf0f0}
+.status{font-size:22px;font-weight:800;padding:12px;border-radius:10px;text-align:center}
+.status.lolos{background:var(--hijau);color:#fff}.status.gagal{background:var(--merah);color:#fff}
+.bahas{border-top:1px solid var(--garis);padding:16px 0}
+.bahas .o{padding:6px 10px;border-radius:6px;margin:3px 0;font-size:15px}
+.bahas .o.benar{background:#e6f5ec;font-weight:600}
+.bahas .o.salah{background:#fdeaea;text-decoration:line-through}
+.bahas .ket{background:#f4f7fa;border-left:4px solid var(--teal);padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.5}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filter button{border:1.5px solid var(--garis);background:#fff;border-radius:20px;padding:6px 12px;font-size:13px}
+.filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
+@media (max-width:860px){.login,.ujian{grid-template-columns:1fr}.skor{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(10,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">CAT</div>
+  <div><h1>Simulasi CAT SKD CPNS</h1><small>Seleksi Kompetensi Dasar · latihan mandiri</small></div>
+  <div class="spacer"></div>
+  <div id="infoPeserta" class="hidden" style="text-align:right;font-size:13px;line-height:1.3"></div>
+  <div id="timer" class="timer hidden">00:00:00</div>
+</header>
+
+<!-- ============ LOGIN ============ -->
+<main id="hlmLogin" class="wrap">
+  <div class="login">
+    <div class="card">
+      <h2 style="margin-top:0">Data Peserta</h2>
+      <form id="formLogin">
+        <label for="nama">Nama lengkap</label>
+        <input id="nama" required maxlength="60" placeholder="Nama Anda" autocomplete="name">
+        <label for="nopes">Nomor peserta <span style="font-weight:400;color:#6b7b8a">(boleh dikosongkan)</span></label>
+        <input id="nopes" maxlength="30" placeholder="contoh: 2026-0001">
+        <label>Pilih mode</label>
+        <div class="mode" id="pilihMode"></div>
+        <div id="sumber" class="sumber">Memuat bank soal…</div>
+        <button class="btn" id="btnMulai" style="width:100%;margin-top:16px;padding:14px" disabled>Mulai Ujian</button>
+      </form>
+      <div id="lanjutan" class="hidden" style="margin-top:12px">
+        <button class="btn sek" id="btnLanjut" style="width:100%">Lanjutkan ujian yang belum selesai</button>
+      </div>
+    </div>
+    <div class="card aturan">
+      <h2 style="margin-top:0">Tata Tertib</h2>
+      <ol>
+        <li>Ujian terdiri atas <b>TWK</b> (Tes Wawasan Kebangsaan), <b>TIU</b> (Tes Intelegensia Umum), dan <b>TKP</b> (Tes Karakteristik Pribadi).</li>
+        <li>Waktu berjalan otomatis dan ujian berakhir sendiri saat waktu habis.</li>
+        <li>TWK &amp; TIU: benar bernilai <b>5</b>, salah atau kosong <b>0</b>. TKP: setiap pilihan bernilai <b>1–5</b>, kosong <b>0</b>.</li>
+        <li>Tandai <b>Ragu-ragu</b> untuk soal yang ingin Anda periksa lagi. Jawaban ragu-ragu tetap dinilai.</li>
+        <li>Pindah soal lewat tombol navigasi atau nomor soal. Pintasan keyboard: tombol <b>A–E</b> untuk menjawab, panah <b>←</b> <b>→</b> untuk pindah soal.</li>
+        <li>Jawaban tersimpan otomatis di perangkat, jadi ujian bisa dilanjutkan bila halaman tertutup.</li>
+      </ol>
+      <h3>Nilai ambang batas (passing grade)</h3>
+      <table class="pg"><tr><th>Tes</th><th>Soal</th><th>Nilai maks.</th><th>Ambang batas</th></tr><tbody id="tabelPG"></tbody></table>
+    </div>
+  </div>
+</main>
+
+<!-- ============ UJIAN ============ -->
+<main id="hlmUjian" class="wrap hidden">
+  <div class="ujian">
+    <div class="card">
+      <div class="soalhead"><span class="nomor" id="noSoal">Soal 1</span><span class="tag" id="tagSoal">TWK</span><span class="spacer"></span><small id="subtes" style="color:#5b6b7a"></small></div>
+      <div class="tanya" id="tanya"></div>
+      <div id="opsi"></div>
+      <div class="nav">
+        <button class="btn sek" id="btnPrev">‹ Sebelumnya</button>
+        <button class="btn kuning" id="btnRagu">Ragu-ragu</button>
+        <button class="btn" id="btnNext">Selanjutnya ›</button>
+      </div>
+    </div>
+    <div class="card panel">
+      <h3>Nomor Soal</h3>
+      <div class="progres" id="progres"></div>
+      <div class="grid" id="grid"></div>
+      <div class="legenda"><span><i style="background:var(--hijau)"></i>Dijawab</span><span><i style="background:var(--kuning)"></i>Ragu-ragu</span><span><i></i>Belum</span></div>
+      <button class="btn merah" id="btnSelesai" style="width:100%">Akhiri Ujian</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ HASIL ============ -->
+<main id="hlmHasil" class="wrap hidden">
+  <div class="card">
+    <h2 style="margin:0">Hasil Simulasi</h2>
+    <div id="identitas" style="color:#5b6b7a;margin-top:4px"></div>
+    <div class="skor" id="skor"></div>
+    <div class="status" id="status"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn" id="btnUlang">Ulangi Simulasi</button>
+      <button class="btn sek" id="btnCetak" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2 style="margin-top:0">Pembahasan</h2>
+    <div class="filter" id="filter"></div>
+    <div id="bahas"></div>
+  </div>
+</main>
+
+<div id="modal" class="modal hidden"><div class="card"><h3 id="mJudul"></h3><div id="mIsi"></div><div class="aksi" id="mAksi"></div></div></div>
+
+<footer>Simulasi latihan mandiri. Bukan aplikasi resmi BKN. Soal disusun sebagai bahan latihan.</footer>
+
+<script src="config.js"></script>
+<script src="soal-bawaan.js"></script>
+<script src="soal-tambahan-twk.js"></script>
+<script src="soal-tambahan-tiu.js"></script>
+<script src="soal-tambahan-tkp.js"></script>
+<script>
+const C = window.CAT_CONFIG, KAT = ['TWK','TIU','TKP'], HURUF = 'ABCDE';
+const NAMA_KAT = {TWK:'Tes Wawasan Kebangsaan',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi'};
+const SIMPAN = 'cat-skd-sesi';
+const $ = id => document.getElementById(id);
+let BANK = [], S = null, tik = null;
+
+const MODE = {
+  lengkap:{label:'Simulasi Lengkap SKD', jumlah:C.JUMLAH, menit:C.DURASI_MENIT},
+  TWK:{label:'Latihan TWK saja', jumlah:{TWK:C.JUMLAH.TWK}, menit:C.JUMLAH.TWK},
+  TIU:{label:'Latihan TIU saja', jumlah:{TIU:C.JUMLAH.TIU}, menit:C.JUMLAH.TIU},
+  TKP:{label:'Latihan TKP saja', jumlah:{TKP:C.JUMLAH.TKP}, menit:C.JUMLAH.TKP}
+};
+
+// ---------- Bank soal ----------
+function parseCSV(t){
+  const rows=[];let r=[],f='',q=false;
+  t=t.replace(/^﻿/,'');
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){r.push(f);f='';}
+    else if(c==='\n'){r.push(f);rows.push(r);r=[];f='';}
+    else if(c!=='\r') f+=c;
+  }
+  if(f!==''||r.length){r.push(f);rows.push(r);}
+  return rows;
+}
+function dariBaris(rows){
+  const h=rows[0].map(x=>x.trim().toLowerCase()), ix=n=>h.indexOf(n), out=[];
+  for(const r of rows.slice(1)){
+    const g=n=>(r[ix(n)]||'').trim(), k=g('kategori').toUpperCase();
+    if(!KAT.includes(k)||!g('pertanyaan')) continue;
+    const o=['a','b','c','d','e'].map(x=>g('opsi_'+x));
+    if(o.some(x=>!x)) continue;
+    const s={k,s:g('subtes'),q:g('pertanyaan'),o,p:g('pembahasan')};
+    if(k==='TKP'){ s.n=['a','b','c','d','e'].map(x=>+g('skor_'+x)||0); if(!s.n.some(v=>v>0)) continue; }
+    else { s.a=HURUF.indexOf(g('kunci').toUpperCase()); if(s.a<0) continue; }
+    out.push(s);
+  }
+  return out;
+}
+async function muatBank(){
+  const el=$('sumber'); let awal='Bank soal bawaan: ';
+  if(C.SHEET_ID){
+    try{
+      const url=`https://docs.google.com/spreadsheets/d/${C.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(C.SHEET_TAB||'Soal')}&t=${Date.now()}`;
+      const res=await fetch(url);
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const txt=await res.text();
+      if(/^\s*</.test(txt)) throw new Error('Sheet belum dibagikan publik');
+      const b=dariBaris(parseCSV(txt));
+      if(b.length){ BANK=b; el.className='sumber ok'; el.textContent=`✓ Bank soal dari Google Sheet: ${hitung(b)}`; return; }
+      throw new Error('Sheet kosong / format kolom tidak sesuai');
+    }catch(e){ el.className='sumber warn'; awal=`Google Sheet tidak terbaca (${e.message}). Memakai bank soal bawaan: `; }
+  }
+  BANK=window.SOAL_BAWAAN||[];
+  el.textContent=awal+hitung(BANK);
+}
+function hitung(b){return KAT.map(k=>`${k} ${b.filter(x=>x.k===k).length}`).join(' · ')+' soal';}
+
+// ---------- Util ----------
+function acak(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function simpan(){ if(S) localStorage.setItem(SIMPAN,JSON.stringify(S)); }
+function sisaDetik(){return Math.max(0,Math.round((S.akhir-Date.now())/1000));}
+function fmt(d){const h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=d%60;return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':');}
+
+// ---------- Login ----------
+function siapkanLogin(){
+  $('pilihMode').innerHTML=Object.entries(MODE).map(([id,m],i)=>{
+    const n=Object.values(m.jumlah).reduce((a,b)=>a+b,0);
+    return `<label><input type="radio" name="mode" value="${id}" ${i?'':'checked'}><span><b>${m.label}</b><small>${n} soal · ${m.menit} menit</small></span></label>`;}).join('');
+  $('tabelPG').innerHTML=KAT.map(k=>`<tr><td>${k}</td><td>${C.JUMLAH[k]}</td><td>${C.JUMLAH[k]*5}</td><td><b>${C.PASSING_GRADE[k]}</b></td></tr>`).join('');
+  const lama=localStorage.getItem(SIMPAN);
+  if(lama){ try{const s=JSON.parse(lama); if(!s.selesai){ $('lanjutan').classList.remove('hidden'); $('btnLanjut').onclick=()=>{S=s; mulaiUjian();}; } }catch(e){} }
+  $('formLogin').onsubmit=e=>{
+    e.preventDefault();
+    const mode=document.querySelector('input[name=mode]:checked').value, m=MODE[mode];
+    const soal=[];
+    for(const k of Object.keys(m.jumlah)){
+      const pil=acak(BANK.filter(x=>x.k===k)).slice(0,m.jumlah[k]);
+      for(const x of pil){ const urut=acak([0,1,2,3,4]); soal.push({...x,urut}); }
+    }
+    if(!soal.length){alert('Bank soal kosong.');return;}
+    S={nama:$('nama').value.trim(),nopes:$('nopes').value.trim(),mode,soal,jwb:Array(soal.length).fill(null),ragu:Array(soal.length).fill(false),i:0,
+       mulai:Date.now(),akhir:Date.now()+m.menit*60000,selesai:false};
+    simpan(); mulaiUjian();
+  };
+}
+
+// ---------- Ujian ----------
+function mulaiUjian(){
+  $('hlmLogin').classList.add('hidden'); $('hlmUjian').classList.remove('hidden');
+  $('timer').classList.remove('hidden');
+  $('infoPeserta').classList.remove('hidden');
+  $('infoPeserta').innerHTML=`<b>${esc(S.nama)}</b><br>${esc(S.nopes||MODE[S.mode].label)}`;
+  buatGrid(); tampil();
+  clearInterval(tik); tik=setInterval(detak,1000); detak();
+  window.onbeforeunload=()=>S&&!S.selesai?'Ujian masih berjalan':undefined;
+}
+function detak(){
+  const d=sisaDetik(); $('timer').textContent=fmt(d);
+  $('timer').classList.toggle('kritis',d<=300);
+  if(d<=0){ clearInterval(tik); selesai(true); }
+}
+function buatGrid(){
+  let html='',kat='';
+  S.soal.forEach((x,i)=>{ if(x.k!==kat){kat=x.k;html+=`<div class="sekat">${kat}</div>`;} html+=`<button data-i="${i}">${i+1}</button>`; });
+  $('grid').innerHTML=html;
+  $('grid').onclick=e=>{const b=e.target.closest('button'); if(b){S.i=+b.dataset.i; tampil();}};
+}
+function tampil(){
+  const i=S.i, x=S.soal[i];
+  $('noSoal').textContent=`Soal ${i+1} dari ${S.soal.length}`;
+  $('tagSoal').textContent=x.k; $('tagSoal').title=NAMA_KAT[x.k];
+  $('subtes').textContent=x.s||'';
+  $('tanya').textContent=x.q;
+  $('opsi').innerHTML=x.urut.map((asli,pos)=>`<button class="opsi ${S.jwb[i]===asli?'pilih':''}" data-a="${asli}"><span class="huruf">${HURUF[pos]}</span><span>${esc(x.o[asli])}</span></button>`).join('');
+  $('btnPrev').disabled=i===0;
+  $('btnNext').textContent=i===S.soal.length-1?'Selesai ›':'Selanjutnya ›';
+  $('btnRagu').textContent=S.ragu[i]?'✓ Ragu-ragu':'Ragu-ragu';
+  segarkanGrid();
+}
+function segarkanGrid(){
+  [...$('grid').querySelectorAll('button')].forEach(b=>{const i=+b.dataset.i;
+    b.className=(S.ragu[i]?'ragu':S.jwb[i]!==null?'jawab':'')+(i===S.i?' aktif':'');});
+  const n=S.jwb.filter(v=>v!==null).length;
+  $('progres').textContent=`Terjawab ${n} dari ${S.soal.length} · ragu-ragu ${S.ragu.filter(Boolean).length}`;
+}
+function pilih(asli){ S.jwb[S.i]=S.jwb[S.i]===asli?null:asli; simpan(); tampil(); }
+$('opsi').onclick=e=>{const b=e.target.closest('.opsi'); if(b) pilih(+b.dataset.a);};
+$('btnPrev').onclick=()=>{if(S.i>0){S.i--;simpan();tampil();}};
+$('btnNext').onclick=()=>{if(S.i<S.soal.length-1){S.i++;simpan();tampil();} else konfirmasi();};
+$('btnRagu').onclick=()=>{S.ragu[S.i]=!S.ragu[S.i];simpan();tampil();};
+$('btnSelesai').onclick=konfirmasi;
+document.addEventListener('keydown',e=>{
+  if(!S||S.selesai||$('hlmUjian').classList.contains('hidden')||!$('modal').classList.contains('hidden')) return;
+  if(e.target.tagName==='INPUT') return;
+  const k=e.key.toUpperCase();
+  if(HURUF.includes(k)&&k.length===1){ pilih(S.soal[S.i].urut[HURUF.indexOf(k)]); }
+  else if(e.key==='ArrowRight') $('btnNext').click();
+  else if(e.key==='ArrowLeft') $('btnPrev').click();
+});
+
+function modal(judul,isi,tombol){
+  $('mJudul').textContent=judul; $('mIsi').innerHTML=isi; $('mAksi').innerHTML='';
+  tombol.forEach(([t,cls,fn])=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=t;b.onclick=()=>{$('modal').classList.add('hidden');fn&&fn();};$('mAksi').appendChild(b);});
+  $('modal').classList.remove('hidden');
+}
+function konfirmasi(){
+  const kosong=S.jwb.filter(v=>v===null).length, ragu=S.ragu.filter(Boolean).length;
+  modal('Akhiri ujian?',`<p>Sisa waktu <b>${fmt(sisaDetik())}</b>.</p><p>Belum dijawab: <b>${kosong}</b> soal<br>Ragu-ragu: <b>${ragu}</b> soal</p><p>Setelah diakhiri, jawaban tidak dapat diubah.</p>`,
+    [['Kembali','sek'],['Ya, akhiri','merah',()=>selesai(false)]]);
+}
+
+// ---------- Penilaian ----------
+function nilai(){
+  const n={}; for(const k of Object.keys(MODE[S.mode].jumlah)) n[k]=0;
+  S.soal.forEach((x,i)=>{const j=S.jwb[i]; if(j===null) return;
+    n[x.k]+= x.k==='TKP' ? (x.n[j]||0) : (j===x.a?5:0);});
+  return n;
+}
+function selesai(habis){
+  clearInterval(tik); S.selesai=true; S.selesaiPada=Date.now(); simpan();
+  window.onbeforeunload=null;
+  const n=nilai(), kats=Object.keys(n), total=kats.reduce((a,k)=>a+n[k],0);
+  const lolos=kats.every(k=>n[k]>=C.PASSING_GRADE[k]);
+  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('timer').classList.add('hidden');
+  const durasi=Math.round((S.selesaiPada-S.mulai)/60000);
+  $('identitas').textContent=`${S.nama}${S.nopes?' · '+S.nopes:''} · ${MODE[S.mode].label} · durasi ${durasi} menit${habis?' (waktu habis)':''}`;
+  $('skor').innerHTML=kats.map(k=>`<div class="kotak ${n[k]>=C.PASSING_GRADE[k]?'lolos':'gagal'}"><div class="k">${k}</div><div class="n">${n[k]}</div><div class="k">ambang batas ${C.PASSING_GRADE[k]} · maks ${MODE[S.mode].jumlah[k]*5}</div></div>`).join('')
+    +(kats.length>1?`<div class="kotak"><div class="k">TOTAL</div><div class="n">${total}</div><div class="k">maks ${kats.reduce((a,k)=>a+MODE[S.mode].jumlah[k]*5,0)}</div></div>`:'');
+  $('status').className='status '+(lolos?'lolos':'gagal');
+  $('status').textContent=lolos?'MEMENUHI NILAI AMBANG BATAS':'BELUM MEMENUHI NILAI AMBANG BATAS';
+  pembahasan('semua');
+  kirimHasil({nama:S.nama,no_peserta:S.nopes,mode:MODE[S.mode].label,twk:n.TWK??'',tiu:n.TIU??'',tkp:n.TKP??'',total,status:lolos?'LULUS PG':'TIDAK LULUS PG',durasi_menit:durasi});
+  scrollTo(0,0);
+}
+function kirimHasil(d){
+  if(!C.APPS_SCRIPT_URL) return;
+  fetch(C.APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});
+}
+function pembahasan(f){
+  const opsiF=[['semua','Semua'],['salah','Salah / kosong'],['ragu','Ragu-ragu'],...Object.keys(MODE[S.mode].jumlah).map(k=>[k,k])];
+  $('filter').innerHTML=opsiF.map(([v,t])=>`<button data-f="${v}" class="${v===f?'on':''}">${t}</button>`).join('');
+  $('filter').onclick=e=>{const b=e.target.closest('button'); if(b) pembahasan(b.dataset.f);};
+  $('bahas').innerHTML=S.soal.map((x,i)=>{
+    const j=S.jwb[i], tkp=x.k==='TKP', benar=!tkp&&j===x.a;
+    const salah= j===null || (!tkp&&!benar) || (tkp&&x.n[j]<5);
+    if(f==='salah'&&!salah) return ''; if(f==='ragu'&&!S.ragu[i]) return ''; if(KAT.includes(f)&&x.k!==f) return '';
+    const skor= j===null?0: tkp?x.n[j]:(benar?5:0);
+    const ops=x.urut.map((asli,pos)=>{
+      let cls='', ek='';
+      if(tkp){ ek=` <small>(skor ${x.n[asli]})</small>`; if(x.n[asli]===5) cls='benar'; if(asli===j&&x.n[asli]<5) cls='salah'; }
+      else { if(asli===x.a) cls='benar'; else if(asli===j) cls='salah'; }
+      return `<div class="o ${cls}">${HURUF[pos]}. ${esc(x.o[asli])}${ek}${asli===j?' ← jawaban Anda':''}</div>`;}).join('');
+    return `<div class="bahas"><div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span class="nomor">${i+1}</span><span class="tag">${x.k}${x.s?' · '+esc(x.s):''}</span><span class="spacer"></span><b>${skor} poin</b>${j===null?' <small>(tidak dijawab)</small>':''}</div>
+      <div class="tanya" style="font-size:16px;margin-bottom:8px">${esc(x.q)}</div>${ops}${x.p?`<div class="ket">${esc(x.p)}</div>`:''}</div>`;
+  }).join('')||'<p>Tidak ada soal untuk filter ini.</p>';
+}
+$('btnUlang').onclick=()=>{localStorage.removeItem(SIMPAN); location.reload();};
+
+// ---------- Mulai ----------
+siapkanLogin();
+muatBank().then(()=>{ $('btnMulai').disabled=!BANK.length; });
+</script>
+</body>
+</html>
