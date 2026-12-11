@@ -18,7 +18,7 @@ window.CAT_CONFIG = {
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzb7Md-QMTpNYrnqtJ34m6p8K-Q8bZkhxkO2Kx1TQGvbP23NsvsUdujQHa_ie5ebXOHQA/exec',
 
   // Link donasi (Saweria, Trakteer, Sociabuzz, dll). Kosongkan untuk menyembunyikan tombol donasi.
-  DONASI_URL: 'https://saweria.co/appreciation',
+  DONASI_URL: '',
   DONASI_TEKS: 'Traktir kopi',
 
   // Aturan SKD (Kepmenpan RB): jumlah soal, waktu, dan nilai ambang batas.
