@@ -44,3 +44,11 @@ Minta Claude: "Buatkan 20 soal TIU deret angka sesuai format kolom Sheet bank so
 - Repo: https://github.com/muhrianazaldi-bit/simulasi-cat-skd (GitHub Pages dari branch `main`)
 - Mengubah soal di Google Sheet tidak perlu unggah ulang (setelah Sheet dibagikan publik).
 - Mengubah kode: commit lalu `git push`; GitHub Pages memperbarui web dalam ±1 menit.
+
+## Menu, Papan Peringkat, dan Komentar & Saran
+- Menu atas: Home, Papan Peringkat (`#peringkat`), Aturan BKN (`#aturan`), Komentar & Saran (`#komentar`).
+- Papan Peringkat dibaca dari tab **Hasil** (`HASIL_GID` di config.js). Peserta yang menghapus centang "Tampilkan nama saya" tercatat `tidak` di kolom `peringkat` dan tidak ditampilkan.
+- Komentar dikirim lewat Apps Script ke tab **Komentar** (`KOMENTAR_GID`) dan dibaca kembali dari sana.
+  - Sembunyikan komentar: isi kolom `sembunyikan` dengan `ya`.
+  - Balas komentar: isi kolom `balasan`; teksnya tampil sebagai "Admin: …".
+- Setelah mengganti kode apps-script.gs: Terapkan > Kelola deployment > pensil > Versi baru > Terapkan (URL tetap sama).

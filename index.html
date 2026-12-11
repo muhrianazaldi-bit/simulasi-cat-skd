@@ -96,8 +96,49 @@ footer a{color:#c25a14}
 .gbr-opsi{width:84px;height:84px;display:block}
 .bahas .gbr-soal{max-height:130px}
 .bahas .gbr-opsi{width:56px;height:56px;display:inline-block;vertical-align:middle}
+/* Menu tab */
+nav.menu{background:#fff;border-bottom:1px solid var(--garis);position:sticky;top:0;z-index:5}
+nav.menu .isi{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav.menu a{color:#5b6b7a;text-decoration:none;font-weight:600;font-size:15px;padding:14px 0 11px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.menu a:hover{color:var(--teks)}
+nav.menu a.aktif{color:var(--teks);border-bottom-color:var(--hijau)}
+.judul-hal{margin:0 0 4px}
+.ket-hal{color:#5b6b7a;margin:0 0 16px;line-height:1.5}
+/* Papan peringkat */
+.tabel-wrap{overflow-x:auto}
+table.rank{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+table.rank th{background:#f4f7fa;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#5b6b7a}
+table.rank td,table.rank th{border-bottom:1px solid var(--garis);padding:10px}
+table.rank td.no{font-weight:800;color:var(--navy)}
+table.rank tr.top td.no{color:#b07d00}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pill.lolos{background:#e6f5ec;color:#145c36}.pill.gagal{background:#fdeaea;color:#9b2c2c}
+.info-kecil{font-size:13px;color:#5b6b7a;margin-top:12px}
+.cek{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#5b6b7a;margin-top:12px;cursor:pointer}
+.cek input{width:auto;margin-top:2px}
+/* Komentar */
+.komentar-grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.form-kom label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+.form-kom input,.form-kom textarea,.form-kom select{width:100%;padding:11px 12px;border:1.5px solid var(--garis);border-radius:8px;font:inherit}
+.form-kom textarea{min-height:130px;resize:vertical}
+.jenis{display:flex;gap:8px}
+.jenis label{margin:0;flex:1;display:flex;gap:8px;align-items:center;justify-content:center;border:1.5px solid var(--garis);border-radius:8px;padding:9px;font-weight:600;cursor:pointer}
+.jenis label:has(input:checked){border-color:var(--teal);background:#e8f6f6}
+.jenis input{width:auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hitung{font-size:12px;color:#6b7b8a;text-align:right;margin-top:4px}
+.pesan{font-size:14px;padding:10px 12px;border-radius:8px;margin-top:12px}
+.pesan.ok{background:#e6f5ec;color:#145c36}.pesan.warn{background:#fff6dc;color:#6b4e00}
+.kom{border-bottom:1px solid var(--garis);padding:14px 0}
+.kom:last-child{border-bottom:0}
+.kom .kepala{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.kom .ava{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.kom .waktu{font-size:12px;color:#6b7b8a}
+.kom .teks{white-space:pre-wrap;line-height:1.55;margin-left:42px}
+.kom .balas{margin:8px 0 0 42px;background:#f4f7fa;border-left:4px solid var(--hijau);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;white-space:pre-wrap}
+.tag.saran{background:#fff1dc;color:#8a5300}
 footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
-@media (max-width:860px){.login,.ujian{grid-template-columns:1fr}.skor{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(10,1fr)}}
+@media (max-width:860px){.komentar-grid,.login,.ujian{grid-template-columns:1fr}.skor{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(10,1fr)}}
 </style>
 </head>
 <body>
@@ -109,6 +150,12 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
   <div id="infoPeserta" class="hidden" style="text-align:right;font-size:13px;line-height:1.3"></div>
   <div id="timer" class="timer hidden">00:00:00</div>
 </header>
+<nav class="menu" id="menu" aria-label="Navigasi utama"><div class="isi">
+  <a href="#home" data-hal="home">Home</a>
+  <a href="#peringkat" data-hal="peringkat">Papan Peringkat</a>
+  <a href="#aturan" data-hal="aturan">Aturan BKN</a>
+  <a href="#komentar" data-hal="komentar">Komentar &amp; Saran</a>
+</div></nav>
 
 <!-- ============ LOGIN ============ -->
 <main id="hlmLogin" class="wrap">
@@ -122,6 +169,7 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
         <input id="nopes" maxlength="30" placeholder="contoh: 2026-0001">
         <label>Pilih mode</label>
         <div class="mode" id="pilihMode"></div>
+        <label class="cek"><input type="checkbox" id="ikutPeringkat" checked> Tampilkan nama dan nilai saya di Papan Peringkat (khusus Simulasi Lengkap SKD)</label>
         <div id="sumber" class="sumber">Memuat bank soal…</div>
         <button class="btn" id="btnMulai" style="width:100%;margin-top:16px;padding:14px" disabled>Mulai Ujian</button>
       </form>
@@ -139,8 +187,43 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
         <li>Pindah soal lewat tombol navigasi atau nomor soal. Pintasan keyboard: tombol <b>A–E</b> untuk menjawab, panah <b>←</b> <b>→</b> untuk pindah soal.</li>
         <li>Jawaban tersimpan otomatis di perangkat, jadi ujian bisa dilanjutkan bila halaman tertutup.</li>
       </ol>
-      <h3>Nilai ambang batas (passing grade)</h3>
-      <table class="pg"><tr><th>Tes</th><th>Soal</th><th>Nilai maks.</th><th>Ambang batas</th></tr><tbody id="tabelPG"></tbody></table>
+      <p style="margin-bottom:0">Bobot nilai, ambang batas, dan aturan lengkap ada di menu <a href="#aturan" style="color:var(--teal);font-weight:600">Aturan BKN</a>.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ PAPAN PERINGKAT ============ -->
+<main id="hlmPeringkat" class="wrap hidden">
+  <div class="card">
+    <h2 class="judul-hal">Papan Peringkat</h2>
+    <p class="ket-hal">100 peserta terbaik berdasarkan skor tertinggi tiap nama. Bila total skor sama, urutan ditentukan oleh skor TKP, lalu TIU, lalu TWK, lalu waktu pengerjaan tercepat.</p>
+    <div class="filter" id="filterRank"></div>
+    <div class="tabel-wrap">
+      <table class="rank"><thead id="kepalaRank"></thead><tbody id="isiRank"><tr><td colspan="8">Memuat papan peringkat…</td></tr></tbody></table>
+    </div>
+    <p class="info-kecil">Nilai dicatat otomatis setiap peserta menyelesaikan simulasi. Data diperbarui beberapa menit sekali. <a href="#home" style="color:var(--teal);font-weight:600">Mulai simulasi →</a></p>
+  </div>
+</main>
+
+<!-- ============ ATURAN BKN ============ -->
+<main id="hlmAturan" class="wrap hidden">
+  <div class="card aturan">
+    <h2 class="judul-hal">Aturan &amp; Nilai Ambang Batas SKD</h2>
+    <p class="ket-hal">Mengacu pada Keputusan Menteri PANRB tentang nilai ambang batas SKD CPNS: 110 soal dikerjakan dalam 100 menit.</p>
+    <div class="tabel-wrap">
+    <table class="pg"><tr><th>Subtes</th><th>Jumlah soal</th><th>Bobot penilaian</th><th>Nilai maks.</th><th>Ambang batas</th></tr><tbody id="tabelPG"></tbody></table>
+    </div>
+    <h3>Penentuan kelulusan</h3>
+    <p>Peserta dinyatakan memenuhi nilai ambang batas bila nilai <b>TWK, TIU, dan TKP masing-masing</b> mencapai ambang batasnya. Total nilai yang tinggi tidak menolong bila salah satu subtes di bawah ambang batas.</p>
+    <h3>Peringkat saat nilai sama</h3>
+    <p>Di Papan Peringkat, peserta dengan total nilai sama diurutkan berdasarkan: (1) total nilai SKD, (2) nilai TKP tertinggi, (3) nilai TIU tertinggi, (4) nilai TWK tertinggi, (5) waktu pengerjaan tercepat.</p>
+    <h3>Mekanisme CAT di simulasi ini</h3>
+    <ul>
+      <li>Soal diambil acak dari bank soal dan dikelompokkan berurutan: TWK (no. 1–30), TIU (31–65), TKP (66–110).</li>
+      <li>Posisi pilihan A–E diacak pada setiap sesi agar tidak hafal letak jawaban.</li>
+      <li>Waktu berjalan otomatis dan ujian berakhir sendiri saat waktu habis.</li>
+      <li>Jawaban tersimpan di perangkat, jadi ujian bisa dilanjutkan bila halaman tertutup.</li>
+    </ul>
       <h3>Rujukan materi</h3>
       <p class="rujukan-ket">Soal latihan disusun mengikuti kisi-kisi SKD (KepmenPANRB) dan pola materi yang dibahas di sumber berikut. Soal asli SKD bersifat rahasia BKN.</p>
       <ul class="rujukan">
@@ -149,6 +232,37 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
         <li><a href="https://kabar24.bisnis.com/read/20240816/243/1791212/kisi-kisi-dan-contoh-soal-tes-skd-cpns-2024" target="_blank" rel="noopener">Kisi-kisi dan Contoh Soal Tes SKD CPNS 2024</a> – Bisnis.com</li>
         <li><a href="https://www.detik.com/edu/detikpedia/d-7457046/materi-seleksi-cpns-tahap-skd-siap-siap" target="_blank" rel="noopener">Materi seleksi CPNS tahap SKD</a> – detikEdu</li>
       </ul>
+  </div>
+</main>
+
+<!-- ============ KOMENTAR & SARAN ============ -->
+<main id="hlmKomentar" class="wrap hidden">
+  <div class="komentar-grid">
+    <div class="card">
+      <h2 class="judul-hal">Kirim Komentar atau Saran</h2>
+      <p class="ket-hal" style="margin:0">Ada soal yang keliru, ide fitur, atau sekadar kesan? Tulis di sini.</p>
+      <form id="formKom" class="form-kom">
+        <label for="komNama">Nama <span style="font-weight:400;color:#6b7b8a">(boleh dikosongkan)</span></label>
+        <input id="komNama" maxlength="40" placeholder="Anonim" autocomplete="name">
+        <label>Jenis</label>
+        <div class="jenis">
+          <label><input type="radio" name="jenis" value="Komentar" checked> Komentar</label>
+          <label><input type="radio" name="jenis" value="Saran"> Saran</label>
+        </div>
+        <label for="komIsi">Isi</label>
+        <textarea id="komIsi" maxlength="500" required placeholder="Tulis komentar atau saran Anda…"></textarea>
+        <div class="hitung" id="komHitung">0 / 500</div>
+        <div class="hp" aria-hidden="true"><input id="komSitus" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" id="btnKirimKom" style="width:100%;margin-top:12px;padding:13px">Kirim</button>
+        <div id="komPesan" class="pesan hidden"></div>
+      </form>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="judul-hal" style="margin:0">Komentar Peserta</h2><span class="spacer"></span>
+        <div class="filter" id="filterKom" style="margin:0"></div>
+      </div>
+      <div id="daftarKom" style="margin-top:8px"><p>Memuat komentar…</p></div>
     </div>
   </div>
 </main>
@@ -295,7 +409,10 @@ function siapkanLogin(){
   $('pilihMode').innerHTML=Object.entries(MODE).map(([id,m],i)=>{
     const n=Object.values(m.jumlah).reduce((a,b)=>a+b,0);
     return `<label><input type="radio" name="mode" value="${id}" ${i?'':'checked'}><span><b>${m.label}</b><small>${n} soal · ${m.menit} menit</small></span></label>`;}).join('');
-  $('tabelPG').innerHTML=KAT.map(k=>`<tr><td>${k}</td><td>${C.JUMLAH[k]}</td><td>${C.JUMLAH[k]*5}</td><td><b>${C.PASSING_GRADE[k]}</b></td></tr>`).join('');
+  let no=1;
+  $('tabelPG').innerHTML=KAT.map(k=>{const a=no,b=no+C.JUMLAH[k]-1; no=b+1;
+    return `<tr><td><b>${k}</b> – ${NAMA_KAT[k]} <small>(no. ${a}–${b})</small></td><td>${C.JUMLAH[k]}</td><td>${k==='TKP'?'Tiap pilihan bernilai 1–5, kosong 0':'Benar 5, salah/kosong 0'}</td><td>${C.JUMLAH[k]*5}</td><td><b>${C.PASSING_GRADE[k]}</b></td></tr>`;}).join('')
+    +`<tr><td><b>Total SKD</b> (${C.DURASI_MENIT} menit)</td><td>${no-1}</td><td>Lulus bila ketiga subtes memenuhi ambang batas</td><td>${(no-1)*5}</td><td><b>${KAT.reduce((a,k)=>a+C.PASSING_GRADE[k],0)}</b></td></tr>`;
   const lama=localStorage.getItem(SIMPAN);
   if(lama){ try{const s=JSON.parse(lama); if(!s.selesai){ $('lanjutan').classList.remove('hidden'); $('btnLanjut').onclick=()=>{S=s; mulaiUjian();}; } }catch(e){} }
   $('formLogin').onsubmit=e=>{
@@ -307,7 +424,7 @@ function siapkanLogin(){
       for(const x of pil){ const urut=acak([0,1,2,3,4]); soal.push({...x,urut}); }
     }
     if(!soal.length){alert('Bank soal kosong.');return;}
-    S={nama:$('nama').value.trim(),nopes:$('nopes').value.trim(),mode,soal,jwb:Array(soal.length).fill(null),ragu:Array(soal.length).fill(false),i:0,
+    S={nama:$('nama').value.trim(),nopes:$('nopes').value.trim(),peringkat:$('ikutPeringkat').checked,mode,soal,jwb:Array(soal.length).fill(null),ragu:Array(soal.length).fill(false),i:0,
        mulai:Date.now(),akhir:Date.now()+m.menit*60000,selesai:false};
     simpan(); mulaiUjian();
   };
@@ -315,7 +432,7 @@ function siapkanLogin(){
 
 // ---------- Ujian ----------
 function mulaiUjian(){
-  $('hlmLogin').classList.add('hidden'); $('hlmUjian').classList.remove('hidden');
+  semuaHalaman().forEach(e=>e.classList.add('hidden')); $('hlmUjian').classList.remove('hidden'); $('menu').classList.add('hidden');
   $('timer').classList.remove('hidden');
   $('infoPeserta').classList.remove('hidden'); tampilDonasiAtas(false);
   $('infoPeserta').innerHTML=`<b>${esc(S.nama)}</b><br>${esc(S.nopes||MODE[S.mode].label)}`;
@@ -391,7 +508,7 @@ function selesai(habis){
   window.onbeforeunload=null;
   const n=nilai(), kats=Object.keys(n), total=kats.reduce((a,k)=>a+n[k],0);
   const lolos=kats.every(k=>n[k]>=C.PASSING_GRADE[k]);
-  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('timer').classList.add('hidden'); tampilDonasiAtas(true);
+  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('menu').classList.remove('hidden'); tandaiMenu(null); $('timer').classList.add('hidden'); tampilDonasiAtas(true);
   const durasi=Math.round((S.selesaiPada-S.mulai)/60000);
   $('identitas').textContent=`${S.nama}${S.nopes?' · '+S.nopes:''} · ${MODE[S.mode].label} · durasi ${durasi} menit${habis?' (waktu habis)':''}`;
   $('skor').innerHTML=kats.map(k=>`<div class="kotak ${n[k]>=C.PASSING_GRADE[k]?'lolos':'gagal'}"><div class="k">${k}</div><div class="n">${n[k]}</div><div class="k">ambang batas ${C.PASSING_GRADE[k]} · maks ${MODE[S.mode].jumlah[k]*5}</div></div>`).join('')
@@ -399,7 +516,7 @@ function selesai(habis){
   $('status').className='status '+(lolos?'lolos':'gagal');
   $('status').textContent=lolos?'MEMENUHI NILAI AMBANG BATAS':'BELUM MEMENUHI NILAI AMBANG BATAS';
   pembahasan('semua');
-  kirimHasil({nama:S.nama,no_peserta:S.nopes,mode:MODE[S.mode].label,twk:n.TWK??'',tiu:n.TIU??'',tkp:n.TKP??'',total,status:lolos?'LULUS PG':'TIDAK LULUS PG',durasi_menit:durasi});
+  kirimHasil({nama:S.nama,no_peserta:S.nopes,mode:MODE[S.mode].label,twk:n.TWK??'',tiu:n.TIU??'',tkp:n.TKP??'',total,status:lolos?'LULUS PG':'TIDAK LULUS PG',durasi_menit:durasi,peringkat:S.peringkat===false?'tidak':'ya'});
   scrollTo(0,0);
 }
 function kirimHasil(d){
@@ -424,7 +541,7 @@ function pembahasan(f){
       <div class="tanya" style="font-size:16px;margin-bottom:8px">${esc(x.q)}</div>${gbrSoal(x)}${ops}${x.p?`<div class="ket">${esc(x.p)}</div>`:''}</div>`;
   }).join('')||'<p>Tidak ada soal untuk filter ini.</p>';
 }
-$('btnUlang').onclick=()=>{localStorage.removeItem(SIMPAN); location.reload();};
+$('btnUlang').onclick=()=>{localStorage.removeItem(SIMPAN); location.hash='#home'; location.reload();};
 
 // ---------- Donasi ----------
 const ADA_DONASI = /^https:\/\/\S+$/.test(C.DONASI_URL||'');
@@ -437,9 +554,122 @@ function siapkanDonasi(){
 }
 function tampilDonasiAtas(v){ if(ADA_DONASI) $('donasiAtas').classList.toggle('hidden',!v); }
 
+// ---------- Halaman & menu ----------
+const HAL={home:'hlmLogin',peringkat:'hlmPeringkat',aturan:'hlmAturan',komentar:'hlmKomentar'};
+function semuaHalaman(){return ['hlmLogin','hlmPeringkat','hlmAturan','hlmKomentar','hlmHasil'].map($);}
+function tandaiMenu(h){document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('aktif',a.dataset.hal===h));}
+function bukaHalaman(){
+  if(S&&!S.selesai&&!$('hlmUjian').classList.contains('hidden')) return; // ujian berjalan
+  const h=(location.hash||'#home').slice(1), id=HAL[h]||'hlmLogin';
+  semuaHalaman().forEach(e=>e.classList.toggle('hidden',e.id!==id));
+  tandaiMenu(HAL[h]?h:'home');
+  if(id==='hlmPeringkat') muatPeringkat();
+  if(id==='hlmKomentar') muatKomentar();
+  scrollTo(0,0);
+}
+window.addEventListener('hashchange',bukaHalaman);
+$('menu').addEventListener('click',e=>{const a=e.target.closest('a'); if(a&&a.getAttribute('href')===location.hash){e.preventDefault(); bukaHalaman();}});
+
+async function bacaTab(gid){
+  const res=await fetch(`https://docs.google.com/spreadsheets/d/${C.SHEET_ID}/export?format=csv&gid=${gid}&t=${Date.now()}`);
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const txt=await res.text();
+  if(/^\s*</.test(txt)) throw new Error('Sheet belum dibagikan publik');
+  const rows=parseCSV(txt); if(!rows.length) return [];
+  const h=rows[0].map(x=>x.trim().toLowerCase());
+  return rows.slice(1).filter(r=>r.some(v=>v.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])));
+}
+// Waktu dari CSV Sheet mengikuti locale Sheet (id_ID: hari/bulan/tahun) dan zona waktu Sheet (C.ZONA_SHEET).
+function waktuSheet(v){
+  const m=String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ T](\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?)?/);
+  if(!m){ const d=new Date(v); return isNaN(d)?null:d; }
+  const utc=Date.UTC(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+  return new Date(utc-selisihZona(C.ZONA_SHEET||'Asia/Jakarta',utc));
+}
+function selisihZona(zona,t){
+  try{
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:zona,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));
+    return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-t;
+  }catch(e){ return 7*3600000; }
+}
+function relatif(d){
+  if(!d) return ''; const s=(Date.now()-d)/1000;
+  if(s<60) return 'baru saja'; if(s<3600) return Math.floor(s/60)+' menit lalu';
+  if(s<86400) return Math.floor(s/3600)+' jam lalu'; if(s<86400*30) return Math.floor(s/86400)+' hari lalu';
+  return d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+}
+
+// ---------- Papan peringkat ----------
+let DATA_RANK=null, MODE_RANK='lengkap';
+async function muatPeringkat(){
+  if(!C.SHEET_ID||!C.HASIL_GID){ $('isiRank').innerHTML='<tr><td colspan="8">Papan peringkat belum diaktifkan (HASIL_GID di config.js kosong).</td></tr>'; return; }
+  try{ DATA_RANK=await bacaTab(C.HASIL_GID); tampilPeringkat(); }
+  catch(e){ $('isiRank').innerHTML=`<tr><td colspan="8">Papan peringkat tidak terbaca (${esc(e.message)}).</td></tr>`; }
+}
+function tampilPeringkat(){
+  $('filterRank').innerHTML=Object.entries(MODE).map(([id,m])=>`<button data-m="${id}" class="${id===MODE_RANK?'on':''}">${id==='lengkap'?'SKD Penuh':id}</button>`).join('');
+  $('filterRank').onclick=e=>{const b=e.target.closest('button'); if(b){MODE_RANK=b.dataset.m; tampilPeringkat();}};
+  const kats=Object.keys(MODE[MODE_RANK].jumlah), label=MODE[MODE_RANK].label;
+  $('kepalaRank').innerHTML=`<tr><th>Rank</th><th>Peserta</th>${kats.map(k=>`<th>${k} (${C.PASSING_GRADE[k]})</th>`).join('')}${kats.length>1?'<th>Total</th>':''}<th>Durasi</th><th>Status PG</th></tr>`;
+  const terbaik={};
+  for(const r of DATA_RANK||[]){
+    if(r.mode!==label||r.peringkat==='tidak'||!r.nama) continue;
+    const x={nama:r.nama,twk:+r.twk||0,tiu:+r.tiu||0,tkp:+r.tkp||0,total:+r.total||0,durasi:r.durasi_menit===''?9999:+r.durasi_menit,status:r.status};
+    const kunci=r.nama.trim().toLowerCase().replace(/\s+/g,' '), lama=terbaik[kunci];
+    if(!lama||banding(x,lama)<0) terbaik[kunci]=x;
+  }
+  const daftar=Object.values(terbaik).sort(banding).slice(0,100);
+  const kol=kats.length+(kats.length>1?5:4);
+  $('isiRank').innerHTML=daftar.map((x,i)=>`<tr class="${i<3?'top':''}"><td class="no">#${String(i+1).padStart(2,'0')}</td><td><b>${esc(x.nama)}</b></td>${kats.map(k=>`<td>${x[k.toLowerCase()]}</td>`).join('')}${kats.length>1?`<td><b>${x.total}</b></td>`:''}<td>${x.durasi===9999?'–':x.durasi+' mnt'}</td><td><span class="pill ${/^LULUS/.test(x.status)?'lolos':'gagal'}">${/^LULUS/.test(x.status)?'Lulus PG':'Tidak Lulus PG'}</span></td></tr>`).join('')
+    ||`<tr><td colspan="${kol}">Belum ada peserta di mode ini. Jadilah yang pertama!</td></tr>`;
+}
+function banding(a,b){return b.total-a.total||b.tkp-a.tkp||b.tiu-a.tiu||b.twk-a.twk||a.durasi-b.durasi;}
+
+// ---------- Komentar & saran ----------
+const KOM_LOKAL='cat-skd-komentar-saya', JEDA_KOM=60;
+let DATA_KOM=null, FILTER_KOM='semua';
+async function muatKomentar(){
+  if(!C.SHEET_ID||!C.KOMENTAR_GID){ $('daftarKom').innerHTML='<p>Daftar komentar belum diaktifkan (KOMENTAR_GID di config.js kosong).</p>'; return; }
+  try{ DATA_KOM=(await bacaTab(C.KOMENTAR_GID)).filter(r=>r.isi&&!/^(ya|y|1|true|sembunyi)/i.test(r.sembunyikan||'')); }
+  catch(e){ DATA_KOM=[]; $('daftarKom').innerHTML=`<p>Komentar tidak terbaca (${esc(e.message)}).</p>`; return; }
+  tampilKomentar();
+}
+function komentarSaya(){ try{return JSON.parse(localStorage.getItem(KOM_LOKAL))||[];}catch(e){return [];} }
+function tampilKomentar(){
+  // Komentar yang baru dikirim dari perangkat ini ditampilkan dulu sampai muncul di Sheet.
+  const ada=new Set((DATA_KOM||[]).map(r=>r.isi));
+  const lokal=komentarSaya().filter(k=>!ada.has(k.isi)&&Date.now()-k.t<86400000).map(k=>({nama:k.nama,jenis:k.jenis,isi:k.isi,_d:new Date(k.t),_baru:true}));
+  const semua=[...lokal,...(DATA_KOM||[]).map(r=>({...r,_d:waktuSheet(r.waktu)}))].sort((a,b)=>(b._d||0)-(a._d||0));
+  const n=j=>semua.filter(x=>j==='semua'||x.jenis===j).length;
+  $('filterKom').innerHTML=[['semua','Semua'],['Komentar','Komentar'],['Saran','Saran']].map(([v,t])=>`<button data-f="${v}" class="${v===FILTER_KOM?'on':''}">${t} (${n(v)})</button>`).join('');
+  $('filterKom').onclick=e=>{const b=e.target.closest('button'); if(b){FILTER_KOM=b.dataset.f; tampilKomentar();}};
+  const tampil=semua.filter(x=>FILTER_KOM==='semua'||x.jenis===FILTER_KOM);
+  $('daftarKom').innerHTML=tampil.map(x=>{const nm=x.nama||'Anonim';
+    return `<div class="kom"><div class="kepala"><span class="ava">${esc(nm[0].toUpperCase())}</span><b>${esc(nm)}</b><span class="tag ${x.jenis==='Saran'?'saran':''}">${x.jenis==='Saran'?'Saran':'Komentar'}</span><span class="waktu">${x._baru?'baru dikirim':relatif(x._d)}</span></div>
+      <div class="teks">${esc(x.isi)}</div>${x.balasan?`<div class="balas"><b>Admin:</b> ${esc(x.balasan)}</div>`:''}</div>`;}).join('')
+    ||'<p style="color:#5b6b7a">Belum ada komentar. Jadilah yang pertama!</p>';
+}
+function pesanKom(t,cls){ const el=$('komPesan'); el.textContent=t; el.className='pesan '+cls; }
+$('komIsi').oninput=()=>{$('komHitung').textContent=`${$('komIsi').value.length} / 500`;};
+$('formKom').onsubmit=e=>{
+  e.preventDefault();
+  if(!C.APPS_SCRIPT_URL){ pesanKom('Pengiriman komentar belum diaktifkan (APPS_SCRIPT_URL kosong).','warn'); return; }
+  const isi=$('komIsi').value.trim(), nama=$('komNama').value.trim()||'Anonim', jenis=document.querySelector('input[name=jenis]:checked').value;
+  if(isi.length<3){ pesanKom('Isi komentar terlalu pendek.','warn'); return; }
+  const saya=komentarSaya(), terakhir=saya.length?saya[saya.length-1].t:0, tunggu=Math.ceil(JEDA_KOM-(Date.now()-terakhir)/1000);
+  if(tunggu>0){ pesanKom(`Tunggu ${tunggu} detik sebelum mengirim lagi.`,'warn'); return; }
+  fetch(C.APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({tipe:'komentar',nama,jenis,isi,situs:$('komSitus').value})}).catch(()=>{});
+  saya.push({nama,jenis,isi,t:Date.now()}); localStorage.setItem(KOM_LOKAL,JSON.stringify(saya.slice(-20)));
+  $('komIsi').value=''; $('komHitung').textContent='0 / 500';
+  pesanKom(`Terima kasih! ${jenis} Anda sudah terkirim.`,'ok');
+  tampilKomentar();
+};
+
 // ---------- Mulai ----------
 siapkanDonasi();
 siapkanLogin();
+bukaHalaman();
 muatBank().then(()=>{ $('btnMulai').disabled=!BANK.length; });
 </script>
 </body>

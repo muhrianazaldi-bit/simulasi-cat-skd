@@ -7,6 +7,11 @@ window.CAT_CONFIG = {
   SHEET_TAB: 'Soal',
   // gid tab "Soal" (angka setelah #gid= di link Sheet saat tab Soal dibuka).
   SHEET_GID: '1919067366',
+  // gid tab "Hasil" (untuk Papan Peringkat) dan tab "Komentar" (untuk Komentar & Saran).
+  HASIL_GID: '1580769263',
+  KOMENTAR_GID: '724336718',
+  // Zona waktu Google Sheet (File > Setelan > Zona waktu), untuk menampilkan waktu komentar dengan benar.
+  ZONA_SHEET: 'Asia/Jakarta',
 
   // Opsional: URL Web App Google Apps Script (lihat apps-script.gs) untuk
   // menyimpan nilai peserta ke tab "Hasil". Kosongkan jika tidak dipakai.
