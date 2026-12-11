@@ -29,7 +29,8 @@ Tanpa itu web otomatis memakai bank soal bawaan.
 Minta Claude: "Buatkan 20 soal TIU deret angka sesuai format kolom Sheet bank soal CAT", lalu tempel hasilnya ke Sheet (atau minta Claude langsung menulis ke Sheet lewat konektor Google Sheets).
 
 ## Online
-- Web: https://muhrianazaldi-bit.github.io/simulasi-cat-skd/
+- Web: https://cpnscat.my.id (domain Hostinger, aktif s.d. 12-12-2029; DNS: 4 record A @ ke 185.199.108-111.153 + CNAME www ke muhrianazaldi-bit.github.io)
+- Alamat lama https://muhrianazaldi-bit.github.io/simulasi-cat-skd/ otomatis dialihkan ke domain.
 - Repo: https://github.com/muhrianazaldi-bit/simulasi-cat-skd (GitHub Pages dari branch `main`)
 - Mengubah soal di Google Sheet tidak perlu unggah ulang (setelah Sheet dibagikan publik).
 - Mengubah kode: commit lalu `git push`; GitHub Pages memperbarui web dalam ±1 menit.
