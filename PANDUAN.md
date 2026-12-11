@@ -5,7 +5,7 @@
 - `config.js` – pengaturan: ID Google Sheet, jumlah soal, waktu, passing grade.
 - `soal-bawaan.js` + `soal-tambahan-twk.js` / `-tiu.js` / `-tkp.js` – 300 soal cadangan (TWK 80, TIU 100, TKP 120), dipakai bila Sheet tidak terbaca. Soal tambahan disusun mengikuti kisi-kisi SKD KepmenPANRB dan pola materi 2023–2025 (bukan soal asli BKN, yang bersifat rahasia).
 - `bank-soal.csv` – salinan 300 soal untuk di-impor ke Google Sheet lain.
-- Belum ada soal TIU figural (gambar); semua soal masih berbentuk teks.
+- 15 soal TIU figural bergambar (deret, analogi, ketidaksamaan); gambarnya ada di folder `gambar/` dan berkas `soal-figural.js`.
 - `apps-script.gs` – opsional, untuk mencatat nilai peserta ke tab **Hasil**.
 
 ## Format Google Sheet (tab "Soal")
@@ -18,6 +18,16 @@
 | kunci | huruf jawaban benar (khusus TWK & TIU) |
 | skor_a … skor_e | skor 1–5 tiap pilihan (khusus TKP) |
 | pembahasan | penjelasan (boleh kosong) |
+| gambar | gambar soal (boleh kosong), lihat "Soal bergambar" di bawah |
+
+## Soal bergambar
+
+- Kolom **gambar** (P) berisi gambar yang tampil di bawah pertanyaan.
+- Kolom **opsi_a..opsi_e** juga boleh berisi gambar; pilihan jawaban akan tampil sebagai gambar.
+- Isi sel dengan salah satu:
+  - nama file di folder web, mis. `gambar/f01-soal.svg` (file diunggah ke repo GitHub, folder `gambar/`);
+  - link Google Drive ke file gambar yang dibagikan "Siapa saja yang memiliki link";
+  - link `https://` langsung ke file .png/.jpg/.svg/.webp/.gif.
 
 Tambah soal cukup dengan menambah baris. Bila bank lebih besar dari jumlah soal ujian, soal diambil acak tiap sesi. Urutan pilihan juga diacak.
 

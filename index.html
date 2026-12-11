@@ -89,6 +89,13 @@ table.pg th{background:#f4f7fa}
 header.top .btn.donasi{padding:8px 14px;font-size:14px}
 .kartu-donasi{margin-top:16px;border:1.5px dashed #ff8a3d;background:#fff7f0;border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 footer a{color:#c25a14}
+.rujukan-ket{font-size:13px;color:#5b6b7a;line-height:1.5;margin:0 0 6px}
+.rujukan{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.rujukan a{color:var(--teal);font-weight:600}
+.gbr-soal{display:block;max-width:100%;height:auto;max-height:180px;margin:0 0 16px;border-radius:6px}
+.gbr-opsi{width:84px;height:84px;display:block}
+.bahas .gbr-soal{max-height:130px}
+.bahas .gbr-opsi{width:56px;height:56px;display:inline-block;vertical-align:middle}
 footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
 @media (max-width:860px){.login,.ujian{grid-template-columns:1fr}.skor{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(10,1fr)}}
 </style>
@@ -134,6 +141,14 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
       </ol>
       <h3>Nilai ambang batas (passing grade)</h3>
       <table class="pg"><tr><th>Tes</th><th>Soal</th><th>Nilai maks.</th><th>Ambang batas</th></tr><tbody id="tabelPG"></tbody></table>
+      <h3>Rujukan materi</h3>
+      <p class="rujukan-ket">Soal latihan disusun mengikuti kisi-kisi SKD (KepmenPANRB) dan pola materi yang dibahas di sumber berikut. Soal asli SKD bersifat rahasia BKN.</p>
+      <ul class="rujukan">
+        <li><a href="https://www.cnnindonesia.com/edukasi/20240822100249-561-1136043/kisi-kisi-materi-cpns-2024-lengkap-contoh-soal-persiapan-hadapi-tes" target="_blank" rel="noopener">Kisi-Kisi Materi CPNS 2024</a> – CNN Indonesia</li>
+        <li><a href="https://nasional.kontan.co.id/news/kisi-kisi-skd-cpns-2024-untuk-belajar-cek-materi-twk-tiu-dan-tkp" target="_blank" rel="noopener">Kisi-kisi SKD CPNS 2024</a> – Kontan</li>
+        <li><a href="https://kabar24.bisnis.com/read/20240816/243/1791212/kisi-kisi-dan-contoh-soal-tes-skd-cpns-2024" target="_blank" rel="noopener">Kisi-kisi dan Contoh Soal Tes SKD CPNS 2024</a> – Bisnis.com</li>
+        <li><a href="https://www.detik.com/edu/detikpedia/d-7457046/materi-seleksi-cpns-tahap-skd-siap-siap" target="_blank" rel="noopener">Materi seleksi CPNS tahap SKD</a> – detikEdu</li>
+      </ul>
     </div>
   </div>
 </main>
@@ -144,6 +159,7 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
     <div class="card">
       <div class="soalhead"><span class="nomor" id="noSoal">Soal 1</span><span class="tag" id="tagSoal">TWK</span><span class="spacer"></span><small id="subtes" style="color:#5b6b7a"></small></div>
       <div class="tanya" id="tanya"></div>
+      <div id="gbrSoal"></div>
       <div id="opsi"></div>
       <div class="nav">
         <button class="btn sek" id="btnPrev">‹ Sebelumnya</button>
@@ -193,6 +209,7 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
 <script src="soal-tambahan-twk.js"></script>
 <script src="soal-tambahan-tiu.js"></script>
 <script src="soal-tambahan-tkp.js"></script>
+<script src="soal-figural.js"></script>
 <script>
 const C = window.CAT_CONFIG, KAT = ['TWK','TIU','TKP'], HURUF = 'ABCDE';
 const NAMA_KAT = {TWK:'Tes Wawasan Kebangsaan',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi'};
@@ -228,7 +245,7 @@ function dariBaris(rows){
     if(!KAT.includes(k)||!g('pertanyaan')) continue;
     const o=['a','b','c','d','e'].map(x=>g('opsi_'+x));
     if(o.some(x=>!x)) continue;
-    const s={k,s:g('subtes'),q:g('pertanyaan'),o,p:g('pembahasan')};
+    const s={k,s:g('subtes'),q:g('pertanyaan'),o,p:g('pembahasan'),g:g('gambar')};
     if(k==='TKP'){ s.n=['a','b','c','d','e'].map(x=>+g('skor_'+x)||0); if(!s.n.some(v=>v>0)) continue; }
     else { s.a=HURUF.indexOf(g('kunci').toUpperCase()); if(s.a<0) continue; }
     out.push(s);
@@ -259,6 +276,15 @@ function hitung(b){return KAT.map(k=>`${k} ${b.filter(x=>x.k===k).length}`).join
 
 // ---------- Util ----------
 function acak(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// Gambar: file di folder gambar/, link https ke file gambar, atau link Google Drive (file dibagikan publik).
+function urlGambar(v){
+  v=String(v||'').trim();
+  const d=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if(d) return `https://drive.google.com/thumbnail?id=${d[1]}&sz=w800`;
+  return /^(https:\/\/\S+|gambar\/[\w.\-\/]+)\.(svg|png|jpe?g|gif|webp)(\?\S*)?$/i.test(v) ? v : null;
+}
+function isiOpsi(v){ const u=urlGambar(v); return u?`<img class="gbr-opsi" src="${esc(u)}" alt="pilihan bergambar" loading="lazy">`:esc(v); }
+function gbrSoal(x){ const u=urlGambar(x.g); return u?`<img class="gbr-soal" src="${esc(u)}" alt="gambar soal">`:''; }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function simpan(){ if(S) localStorage.setItem(SIMPAN,JSON.stringify(S)); }
 function sisaDetik(){return Math.max(0,Math.round((S.akhir-Date.now())/1000));}
@@ -314,7 +340,8 @@ function tampil(){
   $('tagSoal').textContent=x.k; $('tagSoal').title=NAMA_KAT[x.k];
   $('subtes').textContent=x.s||'';
   $('tanya').textContent=x.q;
-  $('opsi').innerHTML=x.urut.map((asli,pos)=>`<button class="opsi ${S.jwb[i]===asli?'pilih':''}" data-a="${asli}"><span class="huruf">${HURUF[pos]}</span><span>${esc(x.o[asli])}</span></button>`).join('');
+  $('gbrSoal').innerHTML=gbrSoal(x);
+  $('opsi').innerHTML=x.urut.map((asli,pos)=>`<button class="opsi ${S.jwb[i]===asli?'pilih':''}" data-a="${asli}"><span class="huruf">${HURUF[pos]}</span><span>${isiOpsi(x.o[asli])}</span></button>`).join('');
   $('btnPrev').disabled=i===0;
   $('btnNext').textContent=i===S.soal.length-1?'Selesai ›':'Selanjutnya ›';
   $('btnRagu').textContent=S.ragu[i]?'✓ Ragu-ragu':'Ragu-ragu';
@@ -392,9 +419,9 @@ function pembahasan(f){
       let cls='', ek='';
       if(tkp){ ek=` <small>(skor ${x.n[asli]})</small>`; if(x.n[asli]===5) cls='benar'; if(asli===j&&x.n[asli]<5) cls='salah'; }
       else { if(asli===x.a) cls='benar'; else if(asli===j) cls='salah'; }
-      return `<div class="o ${cls}">${HURUF[pos]}. ${esc(x.o[asli])}${ek}${asli===j?' ← jawaban Anda':''}</div>`;}).join('');
+      return `<div class="o ${cls}">${HURUF[pos]}. ${isiOpsi(x.o[asli])}${ek}${asli===j?' ← jawaban Anda':''}</div>`;}).join('');
     return `<div class="bahas"><div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span class="nomor">${i+1}</span><span class="tag">${x.k}${x.s?' · '+esc(x.s):''}</span><span class="spacer"></span><b>${skor} poin</b>${j===null?' <small>(tidak dijawab)</small>':''}</div>
-      <div class="tanya" style="font-size:16px;margin-bottom:8px">${esc(x.q)}</div>${ops}${x.p?`<div class="ket">${esc(x.p)}</div>`:''}</div>`;
+      <div class="tanya" style="font-size:16px;margin-bottom:8px">${esc(x.q)}</div>${gbrSoal(x)}${ops}${x.p?`<div class="ket">${esc(x.p)}</div>`:''}</div>`;
   }).join('')||'<p>Tidak ada soal untuk filter ini.</p>';
 }
 $('btnUlang').onclick=()=>{localStorage.removeItem(SIMPAN); location.reload();};
