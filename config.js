@@ -12,6 +12,10 @@ window.CAT_CONFIG = {
   // menyimpan nilai peserta ke tab "Hasil". Kosongkan jika tidak dipakai.
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzb7Md-QMTpNYrnqtJ34m6p8K-Q8bZkhxkO2Kx1TQGvbP23NsvsUdujQHa_ie5ebXOHQA/exec',
 
+  // Link donasi (Saweria, Trakteer, Sociabuzz, dll). Kosongkan untuk menyembunyikan tombol donasi.
+  DONASI_URL: '',
+  DONASI_TEKS: 'Dukung web ini',
+
   // Aturan SKD (Kepmenpan RB): jumlah soal, waktu, dan nilai ambang batas.
   JUMLAH: { TWK: 30, TIU: 35, TKP: 45 },
   DURASI_MENIT: 100,

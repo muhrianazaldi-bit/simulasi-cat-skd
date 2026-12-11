@@ -85,6 +85,10 @@ table.pg th{background:#f4f7fa}
 .filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .filter button{border:1.5px solid var(--garis);background:#fff;border-radius:20px;padding:6px 12px;font-size:13px}
 .filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.donasi{background:#ff8a3d;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+header.top .btn.donasi{padding:8px 14px;font-size:14px}
+.kartu-donasi{margin-top:16px;border:1.5px dashed #ff8a3d;background:#fff7f0;border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer a{color:#c25a14}
 footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
 @media (max-width:860px){.login,.ujian{grid-template-columns:1fr}.skor{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(10,1fr)}}
 </style>
@@ -94,6 +98,7 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
   <div class="logo">CAT</div>
   <div><h1>Simulasi CAT SKD CPNS</h1><small>Seleksi Kompetensi Dasar · latihan mandiri</small></div>
   <div class="spacer"></div>
+  <a id="donasiAtas" class="btn donasi hidden" target="_blank" rel="noopener">☕ <span class="teksDonasi"></span></a>
   <div id="infoPeserta" class="hidden" style="text-align:right;font-size:13px;line-height:1.3"></div>
   <div id="timer" class="timer hidden">00:00:00</div>
 </header>
@@ -163,6 +168,10 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
     <div id="identitas" style="color:#5b6b7a;margin-top:4px"></div>
     <div class="skor" id="skor"></div>
     <div class="status" id="status"></div>
+    <div id="donasiHasil" class="kartu-donasi hidden">
+      <div><b>Simulasi ini membantu?</b><br><small>Web ini gratis. Dukungan Anda membantu menambah soal baru dan menjaga web tetap online.</small></div>
+      <a class="btn donasi" target="_blank" rel="noopener">☕ <span class="teksDonasi"></span></a>
+    </div>
     <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
       <button class="btn" id="btnUlang">Ulangi Simulasi</button>
       <button class="btn sek" id="btnCetak" onclick="window.print()">Cetak / Simpan PDF</button>
@@ -177,7 +186,7 @@ footer{text-align:center;font-size:12px;color:#6b7b8a;padding:18px}
 
 <div id="modal" class="modal hidden"><div class="card"><h3 id="mJudul"></h3><div id="mIsi"></div><div class="aksi" id="mAksi"></div></div></div>
 
-<footer>Simulasi latihan mandiri. Bukan aplikasi resmi BKN. Soal disusun sebagai bahan latihan.</footer>
+<footer>Simulasi latihan mandiri. Bukan aplikasi resmi BKN. Soal disusun sebagai bahan latihan.<span id="donasiBawah" class="hidden"> · <a target="_blank" rel="noopener">☕ <span class="teksDonasi"></span></a></span></footer>
 
 <script src="config.js"></script>
 <script src="soal-bawaan.js"></script>
@@ -282,7 +291,7 @@ function siapkanLogin(){
 function mulaiUjian(){
   $('hlmLogin').classList.add('hidden'); $('hlmUjian').classList.remove('hidden');
   $('timer').classList.remove('hidden');
-  $('infoPeserta').classList.remove('hidden');
+  $('infoPeserta').classList.remove('hidden'); tampilDonasiAtas(false);
   $('infoPeserta').innerHTML=`<b>${esc(S.nama)}</b><br>${esc(S.nopes||MODE[S.mode].label)}`;
   buatGrid(); tampil();
   clearInterval(tik); tik=setInterval(detak,1000); detak();
@@ -355,7 +364,7 @@ function selesai(habis){
   window.onbeforeunload=null;
   const n=nilai(), kats=Object.keys(n), total=kats.reduce((a,k)=>a+n[k],0);
   const lolos=kats.every(k=>n[k]>=C.PASSING_GRADE[k]);
-  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('timer').classList.add('hidden');
+  $('hlmUjian').classList.add('hidden'); $('hlmHasil').classList.remove('hidden'); $('timer').classList.add('hidden'); tampilDonasiAtas(true);
   const durasi=Math.round((S.selesaiPada-S.mulai)/60000);
   $('identitas').textContent=`${S.nama}${S.nopes?' · '+S.nopes:''} · ${MODE[S.mode].label} · durasi ${durasi} menit${habis?' (waktu habis)':''}`;
   $('skor').innerHTML=kats.map(k=>`<div class="kotak ${n[k]>=C.PASSING_GRADE[k]?'lolos':'gagal'}"><div class="k">${k}</div><div class="n">${n[k]}</div><div class="k">ambang batas ${C.PASSING_GRADE[k]} · maks ${MODE[S.mode].jumlah[k]*5}</div></div>`).join('')
@@ -390,7 +399,19 @@ function pembahasan(f){
 }
 $('btnUlang').onclick=()=>{localStorage.removeItem(SIMPAN); location.reload();};
 
+// ---------- Donasi ----------
+const ADA_DONASI = /^https:\/\/\S+$/.test(C.DONASI_URL||'');
+function siapkanDonasi(){
+  if(!ADA_DONASI) return;
+  document.querySelectorAll('.teksDonasi').forEach(e=>e.textContent=C.DONASI_TEKS||'Dukung web ini');
+  document.querySelectorAll('#donasiAtas, #donasiHasil a, #donasiBawah a').forEach(a=>a.href=C.DONASI_URL);
+  $('donasiHasil').classList.remove('hidden'); $('donasiBawah').classList.remove('hidden');
+  tampilDonasiAtas(true);
+}
+function tampilDonasiAtas(v){ if(ADA_DONASI) $('donasiAtas').classList.toggle('hidden',!v); }
+
 // ---------- Mulai ----------
+siapkanDonasi();
 siapkanLogin();
 muatBank().then(()=>{ $('btnMulai').disabled=!BANK.length; });
 </script>
